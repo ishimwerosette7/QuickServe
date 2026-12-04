@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: quickserve-db-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quickserve-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quickserve-db
+  template:
+    metadata:
+      labels:
+        app: quickserve-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: quickserve
+            - name: POSTGRES_USER
+              value: quickserve
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: quickserve-db-secret
+                  key: DB_PASSWORD
+          volumeMounts:
+            - name: database-storage
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: database-storage
+          persistentVolumeClaim:
+            claimName: quickserve-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quickserve-db
+spec:
+  selector:
+    app: quickserve-db
+  ports:
+    - port: 5432
+      targetPort: 5432
+  type: ClusterIP

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickServe | IT Support Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <aside class="login-introduction">
+      <div class="brand-mark" aria-hidden="true">QS</div>
+      <p class="eyebrow">QUICKSERVE</p>
+      <h1>QuickServe – Online Service Request Management System</h1>
+      <p class="intro-text">A simple service desk for students and staff to report and track IT support problems.</p>
+
+      <div class="service-tags" aria-label="Supported request categories">
+        <span>Computer repair</span>
+        <span>Internet connectivity</span>
+        <span>Printer support</span>
+        <span>Software installation</span>
+        <span>Other IT problems</span>
+      </div>
+    </aside>
+
+    <main class="login-panel">
+      <form id="login-form" class="login-form">
+        <p class="eyebrow accent">WELCOME BACK</p>
+        <h2>Sign in to QuickServe</h2>
+        <p class="form-subtitle">Use your QuickServe account to continue.</p>
+
+        <label id="full-name-label" hidden>Full name
+          <input id="full-name" name="full_name" autocomplete="name" placeholder="Enter your full name">
+        </label>
+
+        <label>Email address
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="name@institution.edu" required>
+        </label>
+
+        <label>Password
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter at least 8 characters" required minlength="8">
+        </label>
+
+        <label id="account-role-label" hidden>Account role
+          <select id="login-role" name="role">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Employee">Employee</option>
+          </select>
+        </label>
+
+        <button id="auth-submit" type="submit">Sign in</button>
+        <button id="auth-mode-button" class="secondary" type="button">Create a new account</button>
+        <p id="login-message" class="form-message" role="alert"></p>
+      </form>
+    </main>
+  </section>
+
+  <div id="application" class="application" hidden>
+    <header class="site-header">
+      <div class="container header-content">
+        <div>
+          <p class="eyebrow">IT SUPPORT DESK</p>
+          <h1>QuickServe</h1>
+        </div>
+        <div class="account-controls">
+          <span id="account-name"></span>
+          <button id="logout-button" class="secondary" type="button">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container dashboard">
+      <section class="panel request-panel">
+        <h2>Submit a request</h2>
+        <form id="request-form">
+          <label>Full name<input name="requester_name" required maxlength="100"></label>
+          <label>Email address<input name="email" type="email" required maxlength="150"></label>
+          <label>Request category
+            <select name="category" required>
+              <option value="">Choose a category</option>
+              <option>Computer repair</option>
+              <option>Internet connectivity</option>
+              <option>Printer support</option>
+              <option>Software installation</option>
+              <option>Other IT support</option>
+            </select>
+          </label>
+          <label>Describe the problem<textarea name="description" required rows="4"></textarea></label>
+          <button type="submit">Send request</button>
+          <p id="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel requests-panel">
+        <div class="section-heading">
+          <div><h2>Service requests</h2><p>Latest requests submitted to the support desk.</p></div>
+          <button id="refresh-button" class="secondary" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Requester</th><th>Category</th><th>Description</th><th>Status</th></tr></thead>
+            <tbody id="request-list"><tr><td colspan="5">Loading requests...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container"><p>QuickServe practical DevOps project</p></footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

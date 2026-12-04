@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+.env
+
+# Windows metadata
+*:Zone.Identifier
+
+# Local Kubernetes binary
+/kubectl
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Application dependencies
+app/node_modules/
