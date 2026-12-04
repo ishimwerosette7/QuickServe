@@ -23,3 +23,14 @@ Stop with `docker compose down`. To also remove stored database data, use
 ## Important
 This is a practical learning project. Run the commands on your own computer and
 keep real outputs/screenshots as evidence. Never commit `.env` or real credentials.
+## DevOps Implementation
+
+QuickServe is deployed using Docker Compose with a Node.js application
+and PostgreSQL database.
+
+### Deployment verification
+
+- Application endpoint: http://localhost:3000
+- Health endpoint: http://localhost:3000/health
+- Application container: quickserve:1.0
+- Database image: postgres:16-alpine
